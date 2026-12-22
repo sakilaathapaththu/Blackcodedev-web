@@ -3,10 +3,21 @@ import { escapeHtml } from '../utils/escape-html.js';
 // Email clients ignore stylesheets and modern layout, so this uses tables and inline styles.
 const FONT = "font-family:'Segoe UI',Helvetica,Arial,sans-serif;";
 
+// "web-development" -> "Web Development"
+const titleCase = (value) => String(value).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
+function formatValue(label, value) {
+  if (label === 'Project Type') return escapeHtml(titleCase(value));
+  const safe = escapeHtml(value);
+  const phone = String(value).replace(/[^\d+]/g, '');
+  if (label === 'Phone' && phone) return `<a href="tel:${phone}" style="color:#111827;">${safe}</a>`;
+  return safe;
+}
+
 const detailRow = ([label, value]) => `
   <tr>
     <td width="130" valign="top" style="${FONT}padding:12px 0;border-bottom:1px solid #eceef2;font-size:13px;color:#6b7280;">${label}</td>
-    <td valign="top" style="${FONT}padding:12px 0;border-bottom:1px solid #eceef2;font-size:14px;color:#111827;font-weight:600;word-break:break-word;">${escapeHtml(value)}</td>
+    <td valign="top" style="${FONT}padding:12px 0;border-bottom:1px solid #eceef2;font-size:14px;color:#111827;font-weight:600;word-break:break-word;">${formatValue(label, value)}</td>
   </tr>`;
 
 /** HTML body for the contact-form enquiry email. Every user value is escaped here. */
