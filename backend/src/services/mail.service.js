@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
 import { env } from '../config/env.js';
 import { HttpError } from '../utils/http-error.js';
-import { escapeHtml } from '../utils/escape-html.js';
+import { contactEmailHtml } from './contact-email.template.js';
 
 let transporter = null;
 
@@ -24,19 +24,13 @@ export async function sendContactEmail(data) {
   const rows = [
     ['Name', name],
     ['Email', data.email],
-    ['Phone', data.phone],
-    ['Company', data.company],
+    ['Phone', data.phone || '—'],
+    ['Company', data.company || '—'],
     ['Project Type', data.projectType],
     ['Newsletter', data.newsletter ? 'Yes' : 'No'],
   ];
 
-  const html = `
-    <h2>New Project Inquiry</h2>
-    ${rows.map(([label, value]) => `<p><b>${label}:</b> ${escapeHtml(value)}</p>`).join('\n')}
-    <hr/>
-    <p><b>Project Details:</b></p>
-    <p>${escapeHtml(data.message).replace(/\n/g, '<br/>')}</p>
-  `;
+  const html = contactEmailHtml({ name, email: data.email, rows: rows.slice(1), message: data.message });
   const text = `${subject}\n\n${rows.map(([l, v]) => `${l}: ${v}`).join('\n')}\n\n${data.message}`;
 
   await getTransporter().sendMail({

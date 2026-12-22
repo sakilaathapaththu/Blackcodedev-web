@@ -12,8 +12,8 @@ export const siteConfig = {
   copyrightYear: 2026,
   contact: {
     email: 'helloblackcodedev@gmail.com',
-    phoneDisplay: '+94 71 478 2241',
-    phoneHref: 'tel:+94714782241',
+    phoneDisplay: '+94 77 164 2241',
+    phoneHref: 'tel:+94771642241',
     location: 'Colombo, Sri Lanka',
     office: 'Pothuhera, Kurunegala',
   },
