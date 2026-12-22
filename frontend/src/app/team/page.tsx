@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { PageShell } from '@/components/layout/PageShell';
-import { LeaderCard } from '@/components/sections/team/LeaderCard';
+// import { LeaderCard } from '@/components/sections/team/LeaderCard';
 import { PageHero } from '@/components/ui/PageHero';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
-import { culture, leaders } from '@/content/team';
+import { culture } from '@/content/team';
+// import { leaders } from '@/content/team';
 import '@/styles/pages/team.css';
 
 export const metadata: Metadata = {
@@ -19,6 +20,8 @@ export default function TeamPage() {
         <p>The brilliant minds behind BlackCode Devs innovative solutions and exceptional results</p>
       </PageHero>
 
+      {/* Leadership Team section is hidden for now. To show it again, remove this
+          comment wrapper and restore the LeaderCard and leaders imports.
       <ScrollReveal targets=".leader-card" stagger={100} hoverTransform="translateY(-10px) rotateX(5deg)">
         <section className="leadership">
           <div className="leadership-container">
@@ -31,6 +34,7 @@ export default function TeamPage() {
           </div>
         </section>
       </ScrollReveal>
+      */}
 
       <ScrollReveal targets=".culture-item" stagger={100}>
         <section className="culture">

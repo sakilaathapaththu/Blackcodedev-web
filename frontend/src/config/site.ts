@@ -35,7 +35,7 @@ export const mainNav: NavLink[] = [
   { href: '/', label: 'Home' },
   { href: '/#services', label: 'Services', onlyOn: '/' },
   { href: '/about', label: 'About Us' },
-  { href: '/team', label: 'Our Team' },
+  // { href: '/team', label: 'Our Team' },
   { href: '/careers', label: 'Careers' },
   { href: '/contact', label: 'Contact' },
 ];
