@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { VisitorCounter } from '@/components/layout/VisitorCounter';
 import { seoKeywords } from '@/config/seo';
 import { siteConfig } from '@/config/site';
 import './globals.css';
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="me" href={siteConfig.social.instagram} />
         <link rel="me" href={siteConfig.social.linkedin} />
         {children}
+        <VisitorCounter />
       </body>
     </html>
   );

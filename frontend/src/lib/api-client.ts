@@ -14,6 +14,10 @@ const adminHeaders = (apiKey: string, json = false): HeadersInit => ({
 });
 
 export const api = {
+  getVisits: () => requestJson<{ count: number }>(`${base()}/api/visits`),
+
+  recordVisit: () => requestJson<{ count: number }>(`${base()}/api/visits`, { method: 'POST' }),
+
   listActiveJobs: () => requestJson<Job[]>(`${base()}/api/jobs`),
 
   submitApplication: (form: FormData) =>

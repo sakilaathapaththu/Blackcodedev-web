@@ -1,0 +1,23 @@
+.visitor-counter {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 900; /* below the navbar */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    font-size: 0.85rem;
+    pointer-events: none; /* never blocks content underneath */
+}
+
+/* On small screens, leave room so the badge doesn't cover the footer text. */
+@media (max-width: 768px) {
+    body:has(.visitor-counter) {
+        padding-bottom: 64px;
+    }
+}

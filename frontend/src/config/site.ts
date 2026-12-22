@@ -9,7 +9,7 @@ export const siteConfig = {
     'BlackCode Devs builds modern, scalable web and mobile applications. Hire us for full-stack development, cloud, and AI integrations.',
   tagline:
     'Transforming ideas into exceptional digital experiences with modern technology and innovative thinking.',
-  copyrightYear: 2025,
+  copyrightYear: 2026,
   contact: {
     email: 'helloblackcodedev@gmail.com',
     phoneDisplay: '+94 71 478 2241',

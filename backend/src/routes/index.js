@@ -2,7 +2,8 @@ import { Router } from 'express';
 import * as applications from '../controllers/applications.controller.js';
 import * as contact from '../controllers/contact.controller.js';
 import * as jobs from '../controllers/jobs.controller.js';
-import { adminLimiter, applicationLimiter, contactLimiter } from '../middleware/rate-limit.js';
+import * as visits from '../controllers/visits.controller.js';
+import { adminLimiter, applicationLimiter, contactLimiter, visitLimiter } from '../middleware/rate-limit.js';
 import { requireAdmin } from '../middleware/require-admin.js';
 import { uploadCv } from '../middleware/upload-cv.js';
 import { validate, validateObjectId } from '../middleware/validate.js';
@@ -23,6 +24,10 @@ const admin = [adminLimiter, requireAdmin];
 const jobId = validateObjectId('id', 'Job');
 
 router.get('/health', (_req, res) => res.json({ ok: true }));
+
+// ---- Visits ----
+router.get('/visits', visits.getVisits);
+router.post('/visits', visitLimiter, visits.recordVisit);
 
 // ---- Jobs ----
 router.get('/jobs', jobs.listActiveJobs);
