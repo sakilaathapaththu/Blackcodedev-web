@@ -4,6 +4,9 @@ import spotmyad from '@/assets/images/projects/spotmyad.png';
 import courseMinistry from '@/assets/images/projects/course-ministry-lms.png';
 import lexicon from '@/assets/images/projects/lexicon-school.png';
 import epaddy from '@/assets/images/projects/epaddy.png';
+import sanasaSms from '@/assets/images/projects/sanasa-sms.png';
+import bikePosLogin from '@/assets/images/projects/bikepos-login.png';
+import bikePosDashboard from '@/assets/images/projects/bikepos-dashboard.png';
 
 export type Service = { title: string; description: string };
 
@@ -13,6 +16,8 @@ export type Project = {
   description: string;
   image: StaticImageData;
   imageAlt: string;
+  /** Extra screenshots; when present the card shows a slider starting with `image`. */
+  moreImages?: { image: StaticImageData; alt: string }[];
   tech: string[];
   liveUrl?: string;
   /** Set to true to keep the project in the data but not show it on the site. */
@@ -58,6 +63,25 @@ export const services: Service[] = [
 const mernStack = ['React', 'Node.js', 'MongoDB', 'MUI', 'Express.js'];
 
 export const projects: Project[] = [
+  {
+    title: 'BikePOS — Bike Shop POS & Management System',
+    category: 'Point of Sale Web Application',
+    description:
+      'BlackCode Devs built BikePOS to run a bike shop from one place: sales and invoicing with bill approval, unit-level bike inventory, warranty tracking, customers and referral partners, income and expense ledger, and business reports, all behind role-based access on the shop network.',
+    image: bikePosLogin,
+    imageAlt: 'BikePOS login screen',
+    moreImages: [{ image: bikePosDashboard, alt: 'BikePOS dashboard with stock and sales overview' }],
+    tech: ['Next.js', 'React', 'Node.js', 'Express.js', 'MySQL'],
+  },
+  {
+    title: 'Sanasa SMS — Automated Member Notification System',
+    category: 'Fintech Web Application',
+    description:
+      'BlackCode Devs built an SMS notification platform for Sanasa Ahugoda and its Mahapitiya branch. It turns core banking transactions into English and Sinhala messages, sends loan and fixed deposit reminders, birthday wishes and bulk announcements, and lets staff track every message from a live dashboard with role-based access.',
+    image: sanasaSms,
+    imageAlt: 'Sanasa SMS notification dashboard showing message statistics and branch status',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'SQL Server'],
+  },
   {
     title: 'Dissanayake Restaurant and Bakers',
     category: 'Web Application',

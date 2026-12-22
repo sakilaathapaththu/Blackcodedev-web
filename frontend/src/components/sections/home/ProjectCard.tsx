@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { ProjectSlider } from '@/components/sections/home/ProjectSlider';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 import { showLiveDemoLinks, type Project } from '@/content/home';
 
@@ -8,13 +9,19 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project-card">
       <div className="project-image">
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          style={imageStyle}
-          sizes="(max-width: 768px) 100vw, 400px"
-          placeholder="blur"
-        />
+        {project.moreImages ? (
+          <ProjectSlider
+            slides={[{ image: project.image, alt: project.imageAlt }, ...project.moreImages]}
+          />
+        ) : (
+          <Image
+            src={project.image}
+            alt={project.imageAlt}
+            style={imageStyle}
+            sizes="(max-width: 768px) 100vw, 400px"
+            placeholder="blur"
+          />
+        )}
       </div>
       <div className="project-content">
         <div className="project-category">{project.category}</div>
