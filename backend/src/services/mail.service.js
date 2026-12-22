@@ -2,6 +2,7 @@ import nodemailer from 'nodemailer';
 import { env } from '../config/env.js';
 import { HttpError } from '../utils/http-error.js';
 import { contactEmailHtml } from './contact-email.template.js';
+import { logoAttachment } from './email-logo.js';
 
 let transporter = null;
 
@@ -39,6 +40,7 @@ export async function sendContactEmail(data) {
     replyTo: { name, address: oneLine(data.email) },
     subject,
     html,
+    attachments: [logoAttachment],
     text,
   });
 }

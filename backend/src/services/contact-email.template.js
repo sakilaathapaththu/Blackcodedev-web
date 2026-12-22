@@ -30,9 +30,9 @@ export function contactEmailHtml({ name, email, rows, message }) {
       <td align="center" style="padding:32px 12px;">
         <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;">
           <tr>
-            <td style="${FONT}background:#0b0b0f;padding:28px 32px;">
-              <div style="font-size:20px;font-weight:700;color:#ffffff;">BlackCode Devs</div>
-              <div style="font-size:13px;color:#a1a1aa;padding-top:6px;">New project inquiry from the website</div>
+            <td style="${FONT}background:#0b0b0f;padding:28px 32px;border-bottom:4px solid #f39f1e;">
+              <img src="cid:blackcode-logo" width="220" alt="BlackCode Devs" style="display:block;width:220px;max-width:100%;height:auto;border:0;color:#ffffff;font-size:20px;font-weight:700;" />
+              <div style="font-size:13px;color:#a1a1aa;padding-top:14px;">New project inquiry from the website</div>
             </td>
           </tr>
           <tr>
@@ -45,12 +45,12 @@ export function contactEmailHtml({ name, email, rows, message }) {
           <tr>
             <td style="padding:20px 32px 8px;">
               <div style="${FONT}font-size:13px;color:#6b7280;padding-bottom:8px;">Project details</div>
-              <div style="${FONT}background:#f9fafb;border-left:4px solid #0b0b0f;border-radius:6px;padding:16px 18px;font-size:14px;line-height:1.6;color:#1f2937;word-break:break-word;">${escapeHtml(message).replace(/\r?\n/g, '<br/>')}</div>
+              <div style="${FONT}background:#f9fafb;border-left:4px solid #f39f1e;border-radius:6px;padding:16px 18px;font-size:14px;line-height:1.6;color:#1f2937;word-break:break-word;">${escapeHtml(message).replace(/\r?\n/g, '<br/>')}</div>
             </td>
           </tr>
           <tr>
             <td align="center" style="padding:24px 32px 32px;">
-              <a href="mailto:${encodeURIComponent(email).replace(/%40/g, '@')}" style="${FONT}display:inline-block;background:#0b0b0f;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:13px 28px;border-radius:8px;">Reply to sender</a>
+              <a href="mailto:${encodeURIComponent(email).replace(/%40/g, '@')}" style="${FONT}display:inline-block;background:#f39f1e;color:#0b0b0f;text-decoration:none;font-size:14px;font-weight:600;padding:13px 28px;border-radius:8px;">Reply to sender</a>
             </td>
           </tr>
           <tr>
