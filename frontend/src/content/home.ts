@@ -1,6 +1,6 @@
 import type { StaticImageData } from 'next/image';
 import dissanayake from '@/assets/images/projects/dissanayake-restaurant.jpeg';
-import spotmyad from '@/assets/images/projects/spotmyad.png';
+import campusHub from '@/assets/images/projects/campushub.png';
 import courseMinistry from '@/assets/images/projects/course-ministry-lms.png';
 import lexicon from '@/assets/images/projects/lexicon-school.png';
 import epaddy from '@/assets/images/projects/epaddy.png';
@@ -93,14 +93,14 @@ export const projects: Project[] = [
     liveUrl: 'https://dissanayakerestaurant.lk/',
   },
   {
-    title: 'SpotMyAd — The Student-First Marketplace for Campus & Community',
+    title: 'CampusHub — Campus Marketplace for Students & Everyone',
     category: 'Web Application',
     description:
-      'BlackCode Devs built SpotMyAd to solve a common campus challenge: students need quick access to trustworthy help and everyday services—without bouncing across dozens of apps. SpotMyAd centralizes it all: study support, creative work, food, gigs, rentals, and general classifieds.',
-    image: spotmyad,
-    imageAlt: 'SpotMyAd marketplace preview',
-    tech: [...mernStack, 'Hosting'],
-    liveUrl: 'https://spotmyad.blackcodedev.com/',
+      'BlackCode Devs built CampusHub so students, graduates and the public can buy, sell and find services around campus. Members post ads for web development, design, tuition and more, visitors search and filter by category and price, and every ad is reviewed by an admin before it goes live.',
+    image: campusHub,
+    imageAlt: 'CampusHub browse ads page with search and filters',
+    tech: ['Next.js', 'React', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
+    liveUrl: 'https://campushub.blackcodedev.com/',
   },
   {
     title: 'Course Ministry LMS',
